@@ -1,0 +1,282 @@
+{
+  "nodes": [
+    {
+      "id": "internet",
+      "label": "Internet",
+      "subtitle": "External Users",
+      "icon": "/icons/elastic/saas/cloud.png"
+    },
+    {
+      "id": "route53",
+      "label": "Route 53",
+      "subtitle": "DNS & Health Checks",
+      "icon": "/icons/aws/network/route-53.png"
+    },
+    {
+      "id": "aws-igw",
+      "label": "Internet Gateway",
+      "subtitle": "AWS IGW",
+      "icon": "/icons/aws/network/internet-gateway.png"
+    },
+    {
+      "id": "aws-public-subnet",
+      "label": "Public Subnet",
+      "subtitle": "10.0.101.0/24",
+      "icon": "/icons/aws/network/subnet.png"
+    },
+    {
+      "id": "aws-private-subnet",
+      "label": "Private Subnet",
+      "subtitle": "10.0.1.0/24",
+      "icon": "/icons/aws/network/subnet.png"
+    },
+    {
+      "id": "aws-nat",
+      "label": "NAT Gateway",
+      "subtitle": "Outbound Internet",
+      "icon": "/icons/aws/network/nat-gateway.png"
+    },
+    {
+      "id": "aws-alb",
+      "label": "Application Load Balancer",
+      "subtitle": "Internet Facing",
+      "icon": "/icons/azure/networking/application-gateway.png"
+    },
+    {
+      "id": "aws-ecs",
+      "label": "ECS Services",
+      "subtitle": "Fargate Tasks",
+      "icon": "/icons/aws/containers/fargate.png"
+    },
+    {
+      "id": "aws-vpc",
+      "label": "AWS VPC",
+      "subtitle": "10.0.0.0/16 us-west-2",
+      "icon": "/icons/azure/networking/virtual-network.png"
+    },
+    {
+      "id": "transit-gateway",
+      "label": "Transit Gateway",
+      "subtitle": "Cross-Cloud Hub",
+      "icon": "/icons/aws/network/transit-gateway.png"
+    },
+    {
+      "id": "vpn-connection",
+      "label": "VPN Connection",
+      "subtitle": "IPSec Tunnel",
+      "icon": "/icons/aws/network/vpn-connection.png"
+    },
+    {
+      "id": "gcp-vpc",
+      "label": "GCP VPC",
+      "subtitle": "192.168.0.0/16 us-central1",
+      "icon": "/icons/azure/networking/virtual-network.png"
+    },
+    {
+      "id": "gcp-vpn",
+      "label": "Cloud VPN Gateway",
+      "subtitle": "GCP VPN",
+      "icon": "/icons/aws/network/vpn-gateway.png"
+    },
+    {
+      "id": "gcp-private-subnet",
+      "label": "Private Subnet",
+      "subtitle": "192.168.1.0/24",
+      "icon": "/icons/aws/network/subnet.png"
+    },
+    {
+      "id": "gcp-public-subnet",
+      "label": "Public Subnet",
+      "subtitle": "192.168.101.0/24",
+      "icon": "/icons/aws/network/subnet.png"
+    },
+    {
+      "id": "gcp-nat",
+      "label": "Cloud NAT",
+      "subtitle": "Outbound Internet",
+      "icon": "/icons/aws/network/nat-gateway.png"
+    },
+    {
+      "id": "gcp-cloud-run",
+      "label": "Cloud Run",
+      "subtitle": "Serverless Containers",
+      "icon": "/icons/gcp/compute/run.png"
+    },
+    {
+      "id": "gcp-lb",
+      "label": "Global Load Balancer",
+      "subtitle": "HTTPS LB",
+      "icon": "/icons/azure/networking/load-balancer.png"
+    },
+    {
+      "id": "aws-sg",
+      "label": "Security Groups",
+      "subtitle": "Stateful Firewall",
+      "icon": "/icons/aws/security/security-group.png"
+    },
+    {
+      "id": "gcp-fw",
+      "label": "Firewall Rules",
+      "subtitle": "VPC Firewall",
+      "icon": "/icons/gcp/security/firewall.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "internet",
+      "target": "route53",
+      "label": "DNS queries"
+    },
+    {
+      "id": "e2",
+      "source": "route53",
+      "target": "aws-alb",
+      "label": "primary route"
+    },
+    {
+      "id": "e3",
+      "source": "route53",
+      "target": "gcp-lb",
+      "label": "failover route"
+    },
+    {
+      "id": "e4",
+      "source": "internet",
+      "target": "aws-igw",
+      "label": "traffic"
+    },
+    {
+      "id": "e5",
+      "source": "aws-igw",
+      "target": "aws-public-subnet",
+      "label": "routes to"
+    },
+    {
+      "id": "e6",
+      "source": "aws-public-subnet",
+      "target": "aws-alb",
+      "label": "contains"
+    },
+    {
+      "id": "e7",
+      "source": "aws-public-subnet",
+      "target": "aws-nat",
+      "label": "contains"
+    },
+    {
+      "id": "e8",
+      "source": "aws-nat",
+      "target": "aws-private-subnet",
+      "label": "provides internet"
+    },
+    {
+      "id": "e9",
+      "source": "aws-private-subnet",
+      "target": "aws-ecs",
+      "label": "contains"
+    },
+    {
+      "id": "e10",
+      "source": "aws-alb",
+      "target": "aws-ecs",
+      "label": "load balances"
+    },
+    {
+      "id": "e11",
+      "source": "aws-vpc",
+      "target": "transit-gateway",
+      "label": "attached"
+    },
+    {
+      "id": "e12",
+      "source": "transit-gateway",
+      "target": "vpn-connection",
+      "label": "connects"
+    },
+    {
+      "id": "e13",
+      "source": "vpn-connection",
+      "target": "gcp-vpn",
+      "label": "encrypted tunnel"
+    },
+    {
+      "id": "e14",
+      "source": "gcp-vpn",
+      "target": "gcp-vpc",
+      "label": "attached"
+    },
+    {
+      "id": "e15",
+      "source": "gcp-private-subnet",
+      "target": "gcp-cloud-run",
+      "label": "contains"
+    },
+    {
+      "id": "e16",
+      "source": "gcp-public-subnet",
+      "target": "gcp-lb",
+      "label": "contains"
+    },
+    {
+      "id": "e17",
+      "source": "gcp-public-subnet",
+      "target": "gcp-nat",
+      "label": "contains"
+    },
+    {
+      "id": "e18",
+      "source": "gcp-nat",
+      "target": "gcp-private-subnet",
+      "label": "provides internet"
+    },
+    {
+      "id": "e19",
+      "source": "gcp-lb",
+      "target": "gcp-cloud-run",
+      "label": "load balances"
+    },
+    {
+      "id": "e20",
+      "source": "internet",
+      "target": "gcp-lb",
+      "label": "traffic"
+    },
+    {
+      "id": "e21",
+      "source": "aws-sg",
+      "target": "aws-ecs",
+      "label": "protects"
+    },
+    {
+      "id": "e22",
+      "source": "gcp-fw",
+      "target": "gcp-cloud-run",
+      "label": "protects"
+    },
+    {
+      "id": "e23",
+      "source": "aws-vpc",
+      "target": "aws-public-subnet",
+      "label": "contains"
+    },
+    {
+      "id": "e24",
+      "source": "aws-vpc",
+      "target": "aws-private-subnet",
+      "label": "contains"
+    },
+    {
+      "id": "e25",
+      "source": "gcp-vpc",
+      "target": "gcp-public-subnet",
+      "label": "contains"
+    },
+    {
+      "id": "e26",
+      "source": "gcp-vpc",
+      "target": "gcp-private-subnet",
+      "label": "contains"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "nodes": [
+    {
+      "id": "route53",
+      "label": "Route 53",
+      "subtitle": "DNS & Failover",
+      "icon": "/icons/aws/network/route-53.png"
+    },
+    {
+      "id": "aws-vpc",
+      "label": "AWS VPC",
+      "subtitle": "10.0.0.0/16",
+      "icon": "/icons/azure/networking/virtual-network.png"
+    },
+    {
+      "id": "gcp-vpc",
+      "label": "GCP VPC",
+      "subtitle": "192.168.0.0/16",
+      "icon": "/icons/azure/networking/virtual-network.png"
+    },
+    {
+      "id": "aws-alb",
+      "label": "Application Load Balancer",
+      "subtitle": "AWS ALB",
+      "icon": "/icons/azure/networking/application-gateway.png"
+    },
+    {
+      "id": "gcp-lb",
+      "label": "Global Load Balancer",
+      "subtitle": "GCP GLB",
+      "icon": "/icons/azure/networking/load-balancer.png"
+    },
+    {
+      "id": "transit-gateway",
+      "label": "Transit Gateway",
+      "subtitle": "Cross-Cloud Connectivity",
+      "icon": "/icons/aws/network/transit-gateway.png"
+    },
+    {
+      "id": "vpn-gateway",
+      "label": "VPN Gateway",
+      "subtitle": "GCP VPN",
+      "icon": "/icons/aws/network/vpn-gateway.png"
+    },
+    {
+      "id": "aws-api-gateway",
+      "label": "API Gateway",
+      "subtitle": "AWS ECS",
+      "icon": "/icons/aws/mobile/api-gateway.png"
+    },
+    {
+      "id": "aws-user-service",
+      "label": "User Service",
+      "subtitle": "AWS ECS",
+      "icon": "/icons/ibm/blockchain/services.png"
+    },
+    {
+      "id": "aws-order-service",
+      "label": "Order Service",
+      "subtitle": "AWS ECS",
+      "icon": "/icons/ibm/blockchain/services.png"
+    },
+    {
+      "id": "aws-notification-service",
+      "label": "Notification Service",
+      "subtitle": "AWS ECS",
+      "icon": "/icons/alibabacloud/application/message-notification-service.png"
+    },
+    {
+      "id": "gcp-api-gateway",
+      "label": "API Gateway",
+      "subtitle": "Cloud Run",
+      "icon": "/icons/aws/mobile/api-gateway.png"
+    },
+    {
+      "id": "gcp-user-service",
+      "label": "User Service",
+      "subtitle": "Cloud Run",
+      "icon": "/icons/ibm/blockchain/services.png"
+    },
+    {
+      "id": "gcp-order-service",
+      "label": "Order Service",
+      "subtitle": "Cloud Run",
+      "icon": "/icons/ibm/blockchain/services.png"
+    },
+    {
+      "id": "gcp-notification-service",
+      "label": "Notification Service",
+      "subtitle": "Cloud Run",
+      "icon": "/icons/alibabacloud/application/message-notification-service.png"
+    },
+    {
+      "id": "cloudwatch",
+      "label": "CloudWatch",
+      "subtitle": "AWS Monitoring",
+      "icon": "/icons/aws/management/cloudwatch.png"
+    },
+    {
+      "id": "cloud-operations",
+      "label": "Cloud Operations",
+      "subtitle": "GCP Monitoring",
+      "icon": "/icons/elastic/saas/cloud.png"
+    },
+    {
+      "id": "aws-kms",
+      "label": "AWS KMS",
+      "subtitle": "Encryption",
+      "icon": "/icons/ibm/compute/key.png"
+    },
+    {
+      "id": "gcp-kms",
+      "label": "GCP KMS",
+      "subtitle": "Encryption",
+      "icon": "/icons/ibm/compute/key.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "route53",
+      "target": "aws-alb",
+      "label": "primary"
+    },
+    {
+      "id": "e2",
+      "source": "route53",
+      "target": "gcp-lb",
+      "label": "secondary"
+    },
+    {
+      "id": "e3",
+      "source": "aws-alb",
+      "target": "aws-api-gateway",
+      "label": "routes to"
+    },
+    {
+      "id": "e4",
+      "source": "gcp-lb",
+      "target": "gcp-api-gateway",
+      "label": "routes to"
+    },
+    {
+      "id": "e5",
+      "source": "aws-api-gateway",
+      "target": "aws-user-service",
+      "label": "calls"
+    },
+    {
+      "id": "e6",
+      "source": "aws-api-gateway",
+      "target": "aws-order-service",
+      "label": "calls"
+    },
+    {
+      "id": "e7",
+      "source": "aws-api-gateway",
+      "target": "aws-notification-service",
+      "label": "calls"
+    },
+    {
+      "id": "e8",
+      "source": "gcp-api-gateway",
+      "target": "gcp-user-service",
+      "label": "calls"
+    },
+    {
+      "id": "e9",
+      "source": "gcp-api-gateway",
+      "target": "gcp-order-service",
+      "label": "calls"
+    },
+    {
+      "id": "e10",
+      "source": "gcp-api-gateway",
+      "target": "gcp-notification-service",
+      "label": "calls"
+    },
+    {
+      "id": "e11",
+      "source": "aws-vpc",
+      "target": "transit-gateway",
+      "label": "connected"
+    },
+    {
+      "id": "e12",
+      "source": "gcp-vpc",
+      "target": "vpn-gateway",
+      "label": "connected"
+    },
+    {
+      "id": "e13",
+      "source": "transit-gateway",
+      "target": "vpn-gateway",
+      "label": "cross-cloud VPN"
+    },
+    {
+      "id": "e14",
+      "source": "aws-vpc",
+      "target": "aws-alb",
+      "label": "contains"
+    },
+    {
+      "id": "e15",
+      "source": "aws-vpc",
+      "target": "aws-api-gateway",
+      "label": "contains"
+    },
+    {
+      "id": "e16",
+      "source": "aws-vpc",
+      "target": "aws-user-service",
+      "label": "contains"
+    },
+    {
+      "id": "e17",
+      "source": "aws-vpc",
+      "target": "aws-order-service",
+      "label": "contains"
+    },
+    {
+      "id": "e18",
+      "source": "aws-vpc",
+      "target": "aws-notification-service",
+      "label": "contains"
+    },
+    {
+      "id": "e19",
+      "source": "gcp-vpc",
+      "target": "gcp-lb",
+      "label": "contains"
+    },
+    {
+      "id": "e20",
+      "source": "gcp-vpc",
+      "target": "gcp-api-gateway",
+      "label": "contains"
+    },
+    {
+      "id": "e21",
+      "source": "gcp-vpc",
+      "target": "gcp-user-service",
+      "label": "contains"
+    },
+    {
+      "id": "e22",
+      "source": "gcp-vpc",
+      "target": "gcp-order-service",
+      "label": "contains"
+    },
+    {
+      "id": "e23",
+      "source": "gcp-vpc",
+      "target": "gcp-notification-service",
+      "label": "contains"
+    },
+    {
+      "id": "e24",
+      "source": "cloudwatch",
+      "target": "aws-api-gateway",
+      "label": "monitors"
+    },
+    {
+      "id": "e25",
+      "source": "cloudwatch",
+      "target": "aws-user-service",
+      "label": "monitors"
+    },
+    {
+      "id": "e26",
+      "source": "cloudwatch",
+      "target": "aws-order-service",
+      "label": "monitors"
+    },
+    {
+      "id": "e27",
+      "source": "cloudwatch",
+      "target": "aws-notification-service",
+      "label": "monitors"
+    },
+    {
+      "id": "e28",
+      "source": "cloud-operations",
+      "target": "gcp-api-gateway",
+      "label": "monitors"
+    },
+    {
+      "id": "e29",
+      "source": "cloud-operations",
+      "target": "gcp-user-service",
+      "label": "monitors"
+    },
+    {
+      "id": "e30",
+      "source": "cloud-operations",
+      "target": "gcp-order-service",
+      "label": "monitors"
+    },
+    {
+      "id": "e31",
+      "source": "cloud-operations",
+      "target": "gcp-notification-service",
+      "label": "monitors"
+    },
+    {
+      "id": "e32",
+      "source": "aws-kms",
+      "target": "aws-vpc",
+      "label": "encrypts"
+    },
+    {
+      "id": "e33",
+      "source": "gcp-kms",
+      "target": "gcp-vpc",
+      "label": "encrypts"
+    }
+  ]
+}

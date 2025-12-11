@@ -1,0 +1,264 @@
+{
+  "nodes": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "subtitle": "Source Code Repository",
+      "icon": "/icons/onprem/vcs/github.png"
+    },
+    {
+      "id": "github-actions",
+      "label": "GitHub Actions",
+      "subtitle": "CI/CD Pipeline",
+      "icon": "/icons/onprem/ci/github-actions.png"
+    },
+    {
+      "id": "security-scan",
+      "label": "Security Scanning",
+      "subtitle": "Bandit, Safety, Checkov",
+      "icon": "/icons/gcp/security/security-scanner.png"
+    },
+    {
+      "id": "unit-tests",
+      "label": "Unit Tests",
+      "subtitle": "Jest, Pytest",
+      "icon": "/icons/gcp/devtools/test-lab.png"
+    },
+    {
+      "id": "docker-build",
+      "label": "Docker Build",
+      "subtitle": "Multi-arch Images",
+      "icon": "/icons/onprem/container/docker.png"
+    },
+    {
+      "id": "container-registry",
+      "label": "Container Registry",
+      "subtitle": "GHCR",
+      "icon": "/icons/azure/compute/container-registry.png"
+    },
+    {
+      "id": "pulumi-preview",
+      "label": "Pulumi Preview",
+      "subtitle": "Infrastructure Validation",
+      "icon": "/icons/onprem/iac/pulumi.png"
+    },
+    {
+      "id": "dev-deployment",
+      "label": "Development",
+      "subtitle": "Auto Deploy",
+      "icon": "/icons/azure/deployment/deployment.png"
+    },
+    {
+      "id": "staging-deployment",
+      "label": "Staging",
+      "subtitle": "Manual Approval",
+      "icon": "/icons/azure/deployment/deployment.png"
+    },
+    {
+      "id": "prod-deployment",
+      "label": "Production",
+      "subtitle": "Blue-Green Deploy",
+      "icon": "/icons/azure/deployment/deployment.png"
+    },
+    {
+      "id": "aws-dev",
+      "label": "AWS Dev",
+      "subtitle": "ECS Development",
+      "icon": "/icons/aws/containers/ecs.png"
+    },
+    {
+      "id": "gcp-dev",
+      "label": "GCP Dev",
+      "subtitle": "Cloud Run Development",
+      "icon": "/icons/gcp/compute/run.png"
+    },
+    {
+      "id": "aws-staging",
+      "label": "AWS Staging",
+      "subtitle": "ECS Staging",
+      "icon": "/icons/aws/containers/ecs.png"
+    },
+    {
+      "id": "gcp-staging",
+      "label": "GCP Staging",
+      "subtitle": "Cloud Run Staging",
+      "icon": "/icons/gcp/compute/run.png"
+    },
+    {
+      "id": "aws-prod",
+      "label": "AWS Production",
+      "subtitle": "ECS Production",
+      "icon": "/icons/aws/containers/ecs.png"
+    },
+    {
+      "id": "gcp-prod",
+      "label": "GCP Production",
+      "subtitle": "Cloud Run Production",
+      "icon": "/icons/gcp/compute/run.png"
+    },
+    {
+      "id": "integration-tests",
+      "label": "Integration Tests",
+      "subtitle": "End-to-End Testing",
+      "icon": "/icons/gcp/devtools/test-lab.png"
+    },
+    {
+      "id": "smoke-tests",
+      "label": "Smoke Tests",
+      "subtitle": "Health Checks",
+      "icon": "/icons/gcp/devtools/test-lab.png"
+    },
+    {
+      "id": "slack-notifications",
+      "label": "Slack",
+      "subtitle": "Deployment Notifications",
+      "icon": "/icons/onprem/social/slack.png"
+    },
+    {
+      "id": "drift-detection",
+      "label": "Drift Detection",
+      "subtitle": "Scheduled Compliance",
+      "icon": "/icons/aws/management/config.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "github",
+      "target": "github-actions",
+      "label": "triggers"
+    },
+    {
+      "id": "e2",
+      "source": "github-actions",
+      "target": "security-scan",
+      "label": "runs"
+    },
+    {
+      "id": "e3",
+      "source": "github-actions",
+      "target": "unit-tests",
+      "label": "runs"
+    },
+    {
+      "id": "e4",
+      "source": "github-actions",
+      "target": "docker-build",
+      "label": "builds"
+    },
+    {
+      "id": "e5",
+      "source": "docker-build",
+      "target": "container-registry",
+      "label": "pushes to"
+    },
+    {
+      "id": "e6",
+      "source": "github-actions",
+      "target": "pulumi-preview",
+      "label": "validates"
+    },
+    {
+      "id": "e7",
+      "source": "github-actions",
+      "target": "dev-deployment",
+      "label": "auto deploys"
+    },
+    {
+      "id": "e8",
+      "source": "dev-deployment",
+      "target": "aws-dev",
+      "label": "deploys to"
+    },
+    {
+      "id": "e9",
+      "source": "dev-deployment",
+      "target": "gcp-dev",
+      "label": "deploys to"
+    },
+    {
+      "id": "e10",
+      "source": "dev-deployment",
+      "target": "smoke-tests",
+      "label": "runs"
+    },
+    {
+      "id": "e11",
+      "source": "github-actions",
+      "target": "staging-deployment",
+      "label": "deploys on approval"
+    },
+    {
+      "id": "e12",
+      "source": "staging-deployment",
+      "target": "aws-staging",
+      "label": "deploys to"
+    },
+    {
+      "id": "e13",
+      "source": "staging-deployment",
+      "target": "gcp-staging",
+      "label": "deploys to"
+    },
+    {
+      "id": "e14",
+      "source": "staging-deployment",
+      "target": "integration-tests",
+      "label": "runs"
+    },
+    {
+      "id": "e15",
+      "source": "github-actions",
+      "target": "prod-deployment",
+      "label": "deploys after staging"
+    },
+    {
+      "id": "e16",
+      "source": "prod-deployment",
+      "target": "aws-prod",
+      "label": "deploys to"
+    },
+    {
+      "id": "e17",
+      "source": "prod-deployment",
+      "target": "gcp-prod",
+      "label": "deploys to"
+    },
+    {
+      "id": "e18",
+      "source": "prod-deployment",
+      "target": "smoke-tests",
+      "label": "runs"
+    },
+    {
+      "id": "e19",
+      "source": "github-actions",
+      "target": "slack-notifications",
+      "label": "notifies"
+    },
+    {
+      "id": "e20",
+      "source": "github-actions",
+      "target": "drift-detection",
+      "label": "schedules"
+    },
+    {
+      "id": "e21",
+      "source": "container-registry",
+      "target": "dev-deployment",
+      "label": "provides images"
+    },
+    {
+      "id": "e22",
+      "source": "container-registry",
+      "target": "staging-deployment",
+      "label": "provides images"
+    },
+    {
+      "id": "e23",
+      "source": "container-registry",
+      "target": "prod-deployment",
+      "label": "provides images"
+    }
+  ]
+}

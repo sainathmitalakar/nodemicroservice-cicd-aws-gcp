@@ -1,0 +1,240 @@
+{
+  "nodes": [
+    {
+      "id": "aws-cloudwatch",
+      "label": "CloudWatch",
+      "subtitle": "AWS Monitoring",
+      "icon": "/icons/aws/management/cloudwatch.png"
+    },
+    {
+      "id": "gcp-monitoring",
+      "label": "Cloud Monitoring",
+      "subtitle": "GCP Metrics",
+      "icon": "/icons/ibm/general/monitoring-logging.png"
+    },
+    {
+      "id": "gcp-logging",
+      "label": "Cloud Logging",
+      "subtitle": "GCP Logs",
+      "icon": "/icons/elastic/saas/cloud.png"
+    },
+    {
+      "id": "aws-logs",
+      "label": "CloudWatch Logs",
+      "subtitle": "AWS Log Aggregation",
+      "icon": "/icons/alibabacloud/application/log-service.png"
+    },
+    {
+      "id": "aws-dashboard",
+      "label": "CloudWatch Dashboard",
+      "subtitle": "AWS Metrics Dashboard",
+      "icon": "/icons/azure/management/dashboard.png"
+    },
+    {
+      "id": "gcp-dashboard",
+      "label": "Cloud Monitoring Dashboard",
+      "subtitle": "GCP Metrics Dashboard",
+      "icon": "/icons/azure/management/dashboard.png"
+    },
+    {
+      "id": "aws-alarms",
+      "label": "CloudWatch Alarms",
+      "subtitle": "AWS Alerting",
+      "icon": "/icons/azure/management/alert.png"
+    },
+    {
+      "id": "gcp-alerts",
+      "label": "Alert Policies",
+      "subtitle": "GCP Alerting",
+      "icon": "/icons/azure/management/alert.png"
+    },
+    {
+      "id": "sns-notifications",
+      "label": "SNS Notifications",
+      "subtitle": "AWS Alerts",
+      "icon": "/icons/aws/application-integration/sns.png"
+    },
+    {
+      "id": "notification-channels",
+      "label": "Notification Channels",
+      "subtitle": "GCP Alerts",
+      "icon": "/icons/gcp/networking/cloud-messaging.png"
+    },
+    {
+      "id": "aws-services",
+      "label": "AWS Services",
+      "subtitle": "ECS, ALB, RDS",
+      "icon": "/icons/aws/containers/ecs.png"
+    },
+    {
+      "id": "gcp-services",
+      "label": "GCP Services",
+      "subtitle": "Cloud Run, Cloud SQL",
+      "icon": "/icons/gcp/compute/run.png"
+    },
+    {
+      "id": "custom-metrics",
+      "label": "Custom Metrics",
+      "subtitle": "Application Metrics",
+      "icon": "/icons/elastic/observability/metrics.png"
+    },
+    {
+      "id": "log-aggregation",
+      "label": "Cross-Cloud Logs",
+      "subtitle": "Centralized Logging",
+      "icon": "/icons/alibabacloud/application/log-service.png"
+    },
+    {
+      "id": "health-checks",
+      "label": "Health Checks",
+      "subtitle": "Route 53 & GCP",
+      "icon": "/icons/aws/network/route-53.png"
+    },
+    {
+      "id": "slack",
+      "label": "Slack",
+      "subtitle": "Team Notifications",
+      "icon": "/icons/onprem/social/slack.png"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "subtitle": "Alert Notifications",
+      "icon": "/icons/onprem/communications/email.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "aws-services",
+      "target": "aws-cloudwatch",
+      "label": "metrics"
+    },
+    {
+      "id": "e2",
+      "source": "aws-services",
+      "target": "aws-logs",
+      "label": "logs"
+    },
+    {
+      "id": "e3",
+      "source": "gcp-services",
+      "target": "gcp-monitoring",
+      "label": "metrics"
+    },
+    {
+      "id": "e4",
+      "source": "gcp-services",
+      "target": "gcp-logging",
+      "label": "logs"
+    },
+    {
+      "id": "e5",
+      "source": "aws-cloudwatch",
+      "target": "aws-dashboard",
+      "label": "displays"
+    },
+    {
+      "id": "e6",
+      "source": "gcp-monitoring",
+      "target": "gcp-dashboard",
+      "label": "displays"
+    },
+    {
+      "id": "e7",
+      "source": "aws-cloudwatch",
+      "target": "aws-alarms",
+      "label": "triggers"
+    },
+    {
+      "id": "e8",
+      "source": "gcp-monitoring",
+      "target": "gcp-alerts",
+      "label": "triggers"
+    },
+    {
+      "id": "e9",
+      "source": "aws-alarms",
+      "target": "sns-notifications",
+      "label": "sends"
+    },
+    {
+      "id": "e10",
+      "source": "gcp-alerts",
+      "target": "notification-channels",
+      "label": "sends"
+    },
+    {
+      "id": "e11",
+      "source": "sns-notifications",
+      "target": "slack",
+      "label": "notifies"
+    },
+    {
+      "id": "e12",
+      "source": "sns-notifications",
+      "target": "email",
+      "label": "notifies"
+    },
+    {
+      "id": "e13",
+      "source": "notification-channels",
+      "target": "slack",
+      "label": "notifies"
+    },
+    {
+      "id": "e14",
+      "source": "notification-channels",
+      "target": "email",
+      "label": "notifies"
+    },
+    {
+      "id": "e15",
+      "source": "aws-services",
+      "target": "custom-metrics",
+      "label": "emits"
+    },
+    {
+      "id": "e16",
+      "source": "gcp-services",
+      "target": "custom-metrics",
+      "label": "emits"
+    },
+    {
+      "id": "e17",
+      "source": "aws-logs",
+      "target": "log-aggregation",
+      "label": "aggregates"
+    },
+    {
+      "id": "e18",
+      "source": "gcp-logging",
+      "target": "log-aggregation",
+      "label": "aggregates"
+    },
+    {
+      "id": "e19",
+      "source": "health-checks",
+      "target": "aws-cloudwatch",
+      "label": "health metrics"
+    },
+    {
+      "id": "e20",
+      "source": "health-checks",
+      "target": "gcp-monitoring",
+      "label": "health metrics"
+    },
+    {
+      "id": "e21",
+      "source": "custom-metrics",
+      "target": "aws-cloudwatch",
+      "label": "stored in"
+    },
+    {
+      "id": "e22",
+      "source": "custom-metrics",
+      "target": "gcp-monitoring",
+      "label": "stored in"
+    }
+  ]
+}

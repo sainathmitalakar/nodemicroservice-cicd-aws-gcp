@@ -1,0 +1,17 @@
+name: microservices-multicloud
+runtime: python
+description: Production-ready multi-cloud Node.js microservices on AWS and GCP
+template:
+  description: A Pulumi template for deploying Node.js microservices across AWS and GCP
+  config:
+    aws:region:
+      description: The AWS region to deploy to
+      default: us-west-2
+    gcp:project:
+      description: The GCP project ID
+    gcp:region:
+      description: The GCP region to deploy to
+      default: us-central1
+    environment:
+      description: The environment (dev, staging, prod)
+      default: dev

@@ -1,0 +1,228 @@
+{
+  "nodes": [
+    {
+      "id": "aws-iam",
+      "label": "AWS IAM",
+      "subtitle": "Identity & Access Management",
+      "icon": "/icons/gcp/security/iam.png"
+    },
+    {
+      "id": "gcp-iam",
+      "label": "GCP IAM",
+      "subtitle": "Service Accounts",
+      "icon": "/icons/gcp/security/iam.png"
+    },
+    {
+      "id": "aws-kms",
+      "label": "AWS KMS",
+      "subtitle": "Key Management Service",
+      "icon": "/icons/ibm/compute/key.png"
+    },
+    {
+      "id": "gcp-kms",
+      "label": "GCP KMS",
+      "subtitle": "Cloud Key Management",
+      "icon": "/icons/ibm/compute/key.png"
+    },
+    {
+      "id": "security-groups",
+      "label": "Security Groups",
+      "subtitle": "AWS Network Security",
+      "icon": "/icons/azure/networking/network-security-group.png"
+    },
+    {
+      "id": "firewall-rules",
+      "label": "Firewall Rules",
+      "subtitle": "GCP VPC Firewall",
+      "icon": "/icons/generic/network/firewall.png"
+    },
+    {
+      "id": "guardduty",
+      "label": "GuardDuty",
+      "subtitle": "Threat Detection",
+      "icon": "/icons/aws/security/guardduty.png"
+    },
+    {
+      "id": "security-hub",
+      "label": "Security Hub",
+      "subtitle": "Security Findings",
+      "icon": "/icons/aws/security/security-hub.png"
+    },
+    {
+      "id": "cloudtrail",
+      "label": "CloudTrail",
+      "subtitle": "API Audit Logs",
+      "icon": "/icons/aws/management/cloudtrail.png"
+    },
+    {
+      "id": "config",
+      "label": "AWS Config",
+      "subtitle": "Compliance Monitoring",
+      "icon": "/icons/aws/management/config.png"
+    },
+    {
+      "id": "secret-manager",
+      "label": "Secret Manager",
+      "subtitle": "GCP Secrets",
+      "icon": "/icons/gcp/security/secret-manager.png"
+    },
+    {
+      "id": "aws-services",
+      "label": "AWS Services",
+      "subtitle": "ECS, ALB, RDS",
+      "icon": "/icons/aws/containers/fargate.png"
+    },
+    {
+      "id": "gcp-services",
+      "label": "GCP Services",
+      "subtitle": "Cloud Run, Cloud SQL",
+      "icon": "/icons/gcp/compute/run.png"
+    },
+    {
+      "id": "vpc-endpoints",
+      "label": "VPC Endpoints",
+      "subtitle": "Private API Access",
+      "icon": "/icons/aws/network/endpoint.png"
+    },
+    {
+      "id": "private-google-access",
+      "label": "Private Google Access",
+      "subtitle": "Private API Access",
+      "icon": "/icons/gcp/networking/private-google-access.png"
+    },
+    {
+      "id": "encryption-transit",
+      "label": "Encryption in Transit",
+      "subtitle": "TLS/HTTPS",
+      "icon": "/icons/ibm/compute/key.png"
+    },
+    {
+      "id": "encryption-rest",
+      "label": "Encryption at Rest",
+      "subtitle": "KMS Encrypted Storage",
+      "icon": "/icons/ibm/compute/key.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "aws-iam",
+      "target": "aws-services",
+      "label": "authorizes"
+    },
+    {
+      "id": "e2",
+      "source": "gcp-iam",
+      "target": "gcp-services",
+      "label": "authorizes"
+    },
+    {
+      "id": "e3",
+      "source": "aws-kms",
+      "target": "encryption-rest",
+      "label": "provides"
+    },
+    {
+      "id": "e4",
+      "source": "gcp-kms",
+      "target": "encryption-rest",
+      "label": "provides"
+    },
+    {
+      "id": "e5",
+      "source": "security-groups",
+      "target": "aws-services",
+      "label": "protects"
+    },
+    {
+      "id": "e6",
+      "source": "firewall-rules",
+      "target": "gcp-services",
+      "label": "protects"
+    },
+    {
+      "id": "e7",
+      "source": "guardduty",
+      "target": "aws-services",
+      "label": "monitors"
+    },
+    {
+      "id": "e8",
+      "source": "security-hub",
+      "target": "guardduty",
+      "label": "aggregates"
+    },
+    {
+      "id": "e9",
+      "source": "security-hub",
+      "target": "config",
+      "label": "aggregates"
+    },
+    {
+      "id": "e10",
+      "source": "cloudtrail",
+      "target": "aws-services",
+      "label": "audits"
+    },
+    {
+      "id": "e11",
+      "source": "config",
+      "target": "aws-services",
+      "label": "monitors compliance"
+    },
+    {
+      "id": "e12",
+      "source": "secret-manager",
+      "target": "gcp-services",
+      "label": "provides secrets"
+    },
+    {
+      "id": "e13",
+      "source": "vpc-endpoints",
+      "target": "aws-services",
+      "label": "private access"
+    },
+    {
+      "id": "e14",
+      "source": "private-google-access",
+      "target": "gcp-services",
+      "label": "private access"
+    },
+    {
+      "id": "e15",
+      "source": "encryption-transit",
+      "target": "aws-services",
+      "label": "secures"
+    },
+    {
+      "id": "e16",
+      "source": "encryption-transit",
+      "target": "gcp-services",
+      "label": "secures"
+    },
+    {
+      "id": "e17",
+      "source": "aws-kms",
+      "target": "aws-services",
+      "label": "encrypts data"
+    },
+    {
+      "id": "e18",
+      "source": "gcp-kms",
+      "target": "gcp-services",
+      "label": "encrypts data"
+    },
+    {
+      "id": "e19",
+      "source": "security-hub",
+      "target": "cloudtrail",
+      "label": "aggregates"
+    },
+    {
+      "id": "e20",
+      "source": "aws-iam",
+      "target": "aws-kms",
+      "label": "controls access"
+    }
+  ]
+}
